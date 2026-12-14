@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regisztráció – Bandify</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-page">
+
+  <div class="auth-wrapper">
+    <!-- ===== BAL OLDAL: ŰRLAP ===== -->
+    <main class="auth-panel">
+      <div class="auth-inner">
+
+        <a href="index.html" class="auth-brand" aria-label="Vissza a főoldalra">
+          <img src="Assets/b_logo.png" alt="Bandify" class="auth-logo-img">
+        </a>
+
+        <h1 class="auth-title" id="authTitle">Regisztráció</h1>
+        <p class="auth-sub" id="authSub">Válaszd ki, milyen fiókot szeretnél létrehozni!</p>
+
+        <form id="authForm" novalidate>
+
+          <!-- Fióktípus (csak regisztrációnál) -->
+          <fieldset class="account-types register-only" id="accountTypes">
+            <legend class="visually-hidden">Fióktípus</legend>
+
+            <label class="account-card">
+              <input type="radio" name="accountType" value="zenekar" checked>
+              <svg class="account-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m11.9 12.1 4.514-4.514"/>
+                <path d="M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z"/>
+                <path d="m6 16 2 2"/>
+                <path d="M8.2 9.9C8.7 8.8 9.8 8 11 8c2.8 0 5 2.2 5 5 0 1.2-.8 2.3-1.9 2.8l-.9.4A2 2 0 0 0 12 18a4 4 0 0 1-4 4c-3.3 0-6-2.7-6-6a4 4 0 0 1 4-4 2 2 0 0 0 1.8-1.2z"/>
+                <circle cx="11.5" cy="12.5" r=".5" fill="currentColor"/>
+              </svg>
+              <span class="account-name">Zenekar</span>
+              <span class="account-desc">Bemutatkozás, fellépési lehetőségek, közösség.</span>
+              <span class="account-radio" aria-hidden="true"></span>
+            </label>
+
+            <label class="account-card">
+              <input type="radio" name="accountType" value="kereso">
+              <i class="bi bi-calendar-week account-icon" aria-hidden="true"></i>
+              <span class="account-name">Zenekarkereső</span>
+              <span class="account-desc">Zenekarok keresése, események szervezése.</span>
+              <span class="account-radio" aria-hidden="true"></span>
+            </label>
+          </fieldset>
+
+          <!-- E-mail -->
+          <div class="auth-field">
+            <i class="bi bi-envelope" aria-hidden="true"></i>
+            <input type="email" id="email" class="form-control" placeholder="E-mail cím"
+                   autocomplete="email" aria-label="E-mail cím" required>
+            <div class="invalid-feedback" id="emailError"></div>
+          </div>
+
+          <!-- Jelszó -->
+          <div class="auth-field">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+            <input type="password" id="password" class="form-control" placeholder="Jelszó"
+                   autocomplete="new-password" aria-label="Jelszó" required>
+            <button type="button" class="toggle-pass" data-target="password" aria-label="Jelszó megjelenítése">
+              <i class="bi bi-eye"></i>
+            </button>
+            <div class="invalid-feedback" id="passwordError"></div>
+          </div>
+
+          <!-- Jelszó erőssége (csak regisztrációnál) -->
+          <div class="pass-strength register-only" aria-live="polite">
+            <div class="pass-bar"><span id="passBar"></span></div>
+            <small id="passText"></small>
+          </div>
+
+          <!-- Jelszó megerősítése (csak regisztrációnál) -->
+          <div class="auth-field register-only">
+            <i class="bi bi-lock" aria-hidden="true"></i>
+            <input type="password" id="password2" class="form-control" placeholder="Jelszó megerősítése"
+                   autocomplete="new-password" aria-label="Jelszó megerősítése">
+            <button type="button" class="toggle-pass" data-target="password2" aria-label="Jelszó megjelenítése">
+              <i class="bi bi-eye"></i>
+            </button>
+            <div class="invalid-feedback" id="password2Error"></div>
+          </div>
+
+          <!-- ÁSZF (csak regisztrációnál) -->
+          <div class="form-check auth-check register-only">
+            <input class="form-check-input" type="checkbox" id="terms" checked>
+            <label class="form-check-label" for="terms">
+              Elfogadom az <a href="#">Általános Szerződési Feltételeket</a>
+              és az <a href="#">Adatkezelési tájékoztatót</a>.
+            </label>
+            <div class="invalid-feedback" id="termsError"></div>
+          </div>
+
+          <!-- Emlékezz rám / elfelejtett jelszó (csak belépésnél) -->
+          <div class="d-flex justify-content-between align-items-center auth-check login-only">
+            <div class="form-check mb-0">
+              <input class="form-check-input" type="checkbox" id="remember">
+              <label class="form-check-label" for="remember">Emlékezz rám</label>
+            </div>
+            <a href="#" class="auth-link small">Elfelejtett jelszó?</a>
+          </div>
+
+          <div class="demo-hint login-only">
+            <i class="bi bi-info-circle"></i>
+            <span>Bemutató fiókok (jelszó: demo1234):<br>
+              <button type="button" class="demo-fill" data-demo="zenekar@demo.hu">zenekar@demo.hu</button> •
+              <button type="button" class="demo-fill" data-demo="kereso@demo.hu">kereso@demo.hu</button>
+            </span>
+          </div>
+
+          <div class="alert d-none" id="formMessage" role="alert"></div>
+
+          <button type="submit" class="btn btn-primary-glow w-100 auth-submit" id="submitBtn">
+            Regisztráció
+          </button>
+        </form>
+
+        <p class="auth-switch" id="switchText">
+          Már van fiókod? <a href="#" class="auth-link" id="switchLink">Jelentkezz be</a>
+        </p>
+      </div>
+    </main>
+
+    <!-- ===== JOBB OLDAL: KÉP ===== -->
+    <aside class="auth-image" aria-hidden="true"></aside>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

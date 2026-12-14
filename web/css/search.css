@@ -1,0 +1,317 @@
+/* ===== Keresőoldal ===== */
+
+.search-page { background: var(--bg); }
+
+/* ----- Navigáció ----- */
+.search-page #mainNav { padding: .6rem 0; }
+
+.nav-search {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+}
+.nav-search i {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.nav-search .form-control {
+  height: 42px;
+  padding-left: 40px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.nav-search .form-control::placeholder { color: var(--text-muted); }
+
+.avatar-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 2px solid rgba(255, 255, 255, .15);
+  color: #fff;
+}
+.avatar-btn:hover { border-color: var(--accent-light); color: #fff; }
+
+/* Közös űrlap stílus a sötét témához */
+.search-page .form-select,
+.search-page .form-control {
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+.search-page .form-select:focus,
+.search-page .form-control:focus,
+.search-page .form-check-input:focus {
+  border-color: var(--accent);
+}
+.search-page .form-check-input {
+  background-color: var(--surface-2);
+  border-color: #555;
+}
+.search-page .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.search-page .form-check-input:disabled ~ .form-check-label { opacity: .45; }
+
+/* ----- Elrendezés ----- */
+.search-layout {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: calc(100vh - 62px);
+}
+
+/* ----- Szűrők ----- */
+.filters {
+  background: var(--bg-alt);
+  border-right: 1px solid var(--border);
+}
+
+@media (min-width: 992px) {
+  .filters {
+    position: sticky;
+    top: 62px;
+    height: calc(100vh - 62px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  /* A Bootstrap asztali nézetben elrejti az offcanvas fejlécét és nullázza a body paddingját – ezt felülírjuk */
+  .filters .offcanvas-header { display: flex; }
+  .filters .filters-body {
+    display: block;
+    flex-grow: 1;
+    padding: .5rem 1.25rem 1.5rem;
+  }
+}
+
+.filters-header { padding: 1.25rem 1.25rem .5rem; }
+.filters-title { font-size: 1.25rem; font-weight: 700; margin: 0; }
+
+.btn-reset {
+  font-size: .82rem;
+  color: var(--text-muted);
+  padding: .25rem .5rem;
+  border-radius: 8px;
+}
+.btn-reset:hover { color: var(--accent-light); background: rgba(151, 117, 232, .1); }
+
+.filters-body {
+  display: block;
+  padding: .5rem 1.25rem 1.5rem;
+}
+
+.filter-group {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.filter-label {
+  font-size: .9rem;
+  font-weight: 700;
+  margin-bottom: .75rem;
+}
+.filter-label label { cursor: pointer; }
+
+.filter-hint {
+  display: block;
+  margin-top: .5rem;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+/* Stílus chipek */
+.style-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .55rem .3rem .7rem;
+  border-radius: 8px;
+  font-size: .82rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  transition: all .15s ease;
+}
+.style-chip.selected {
+  background: rgba(151, 117, 232, .28);
+  border-color: rgba(151, 117, 232, .6);
+}
+.style-chip:hover { border-color: var(--accent); }
+.style-chip .bi-x { font-size: 1rem; line-height: 1; }
+.style-chip .bi-plus { color: var(--accent-light); }
+
+.btn-more,
+.btn-location {
+  border: 0;
+  background: none;
+  padding: 0;
+  margin-top: .75rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--accent-light);
+}
+.btn-more:hover,
+.btn-location:hover { color: #fff; }
+.btn-location.active { color: #6ee7b7; }
+
+/* Csúszka */
+.range-value { color: var(--accent-light); font-weight: 600; }
+.form-range::-webkit-slider-thumb { background: var(--accent); }
+.form-range::-moz-range-thumb { background: var(--accent); }
+.form-range::-webkit-slider-runnable-track { background: var(--surface-2); }
+.form-range::-moz-range-track { background: var(--surface-2); }
+.form-range:disabled { opacity: .4; }
+.range-scale { font-size: .72rem; color: var(--text-muted); }
+
+/* Értékelés kapcsoló */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.segmented label {
+  text-align: center;
+  padding: .35rem .25rem;
+  border-radius: 7px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.segmented label .bi-star-fill { color: var(--star); font-size: .7rem; }
+.segmented .btn-check:checked + label { background: rgba(151, 117, 232, .3); color: #fff; }
+.segmented .btn-check:focus-visible + label { outline: 2px solid var(--accent-light); }
+
+.filters-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+@media (max-width: 991.98px) {
+  .search-layout { grid-template-columns: 1fr; }
+  .filters { --bs-offcanvas-width: min(340px, 88vw); }
+  .filters.offcanvas-lg.show,
+  .filters.offcanvas-lg.showing { display: flex; flex-direction: column; }
+  .filters-body { flex: 1; overflow-y: auto; }
+}
+
+/* ----- Találatok ----- */
+.results { padding: 1.25rem 1rem 3rem; min-width: 0; }
+@media (min-width: 992px) { .results { padding: 1.5rem 2rem 3rem; } }
+
+.results-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.results-count { font-size: 1.15rem; font-weight: 700; margin: 0; }
+
+.sort-wrap .form-select {
+  min-width: 230px;
+  height: 42px;
+  border-radius: 6px;
+  font-size: .9rem;
+}
+
+.btn-filter {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  font-weight: 600;
+}
+.btn-filter:hover { border-color: var(--accent); color: #fff; }
+.filter-count {
+  display: inline-block;
+  min-width: 20px;
+  padding: 0 .35rem;
+  border-radius: 6px;
+  background: var(--accent);
+  font-size: .75rem;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Aktív szűrők sora */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-bottom: 1.25rem;
+}
+.active-filters:empty { display: none; }
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  padding: .3rem .4rem .3rem .75rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: #ddd6f3;
+}
+.active-chip button {
+  border: 0;
+  background: rgba(255, 255, 255, .08);
+  color: inherit;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.active-chip button:hover { background: rgba(248, 113, 113, .3); }
+
+.band-meta .distance {
+  font-size: .78rem;
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+/* Üres állapot */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: var(--text-muted);
+}
+.empty-state > i { font-size: 2.5rem; color: var(--accent-light); }
+.empty-state h2 { font-size: 1.3rem; font-weight: 700; color: var(--text); margin: 1rem 0 .5rem; }
+
+/* Lapozás */
+.pagination {
+  --bs-pagination-bg: var(--surface);
+  --bs-pagination-border-color: var(--border);
+  --bs-pagination-color: var(--text);
+  --bs-pagination-hover-bg: var(--surface-2);
+  --bs-pagination-hover-color: #fff;
+  --bs-pagination-hover-border-color: var(--accent);
+  --bs-pagination-active-bg: var(--accent);
+  --bs-pagination-active-border-color: var(--accent);
+  --bs-pagination-disabled-bg: var(--bg-alt);
+  --bs-pagination-disabled-border-color: var(--border);
+  
+  gap: 4px;
+}
+.pagination .page-link { border-radius: 8px !important; }

@@ -1,0 +1,266 @@
+/* ===== Regisztráció / bejelentkezés oldal ===== */
+
+.auth-page { min-height: 100vh; }
+
+.auth-wrapper {
+  display: grid;
+  grid-template-columns: minmax(420px, 46%) 1fr;
+  min-height: 100vh;
+}
+
+/* ----- Bal panel ----- */
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+}
+
+.auth-inner { width: 100%; max-width: 480px; }
+
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 2rem;
+}
+.auth-logo-img {
+  height: 64px;
+  width: auto;
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: .4rem;
+}
+.auth-sub {
+  text-align: center;
+  color: #d9d3ea;
+  margin-bottom: 1.75rem;
+}
+
+/* ----- Fióktípus kártyák ----- */
+.account-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  border: 0;
+}
+
+.account-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1.4rem 1rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.account-card:hover { border-color: rgba(151, 117, 232, .45); }
+
+.account-card input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.account-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 32px;
+  line-height: 1;
+  color: var(--accent-light);
+  margin-bottom: .75rem;
+}
+.account-name { font-weight: 700; margin-bottom: .35rem; }
+.account-desc {
+  font-size: .82rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 1rem;
+}
+
+.account-radio {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #555;
+  margin-top: auto;
+  transition: all .15s ease;
+}
+
+/* Kiválasztott állapot */
+.account-card:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.account-card:has(input:checked) .account-radio {
+  border-color: var(--accent-light);
+  background: var(--accent); box-shadow: inset 0 0 0 3px var(--surface-2);
+}
+.account-card:has(input:focus-visible) {
+  outline: 2px solid var(--accent-light);
+  outline-offset: 2px;
+}
+
+/* ----- Mezők ----- */
+.auth-field {
+  position: relative;
+  margin-bottom: 14px;
+}
+.auth-field > i {
+  position: absolute;
+  left: 16px;
+  top: 24px;
+  transform: translateY(-50%);
+  color: #cfc8e6;
+  pointer-events: none;
+}
+.auth-field .form-control {
+  height: 48px;
+  padding-left: 46px;
+  padding-right: 46px;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.auth-field .form-control::placeholder { color: var(--text-muted); }
+.auth-field .form-control:focus {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.auth-field .form-control.is-invalid { border-color: #f87171; background-image: none; }
+
+.toggle-pass {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+}
+.toggle-pass:hover { color: var(--accent-light); }
+
+.invalid-feedback { color: #fca5a5; font-size: .82rem; }
+
+/* Jelszó erősség */
+.pass-strength {
+  margin: -4px 0 14px;
+  display: none;
+}
+.pass-strength.show { display: block; }
+.pass-bar {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 4px;
+}
+.pass-bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  transition: width .25s ease, background .25s ease;
+}
+.pass-strength small { color: var(--text-muted); font-size: .78rem; }
+
+/* Checkbox */
+.auth-check {
+  margin: 18px 0 22px;
+  font-size: .9rem;
+}
+.auth-check .form-check-input {
+  background-color: var(--surface);
+  border-color: #555;
+}
+.auth-check .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+.auth-check .form-check-input:focus { box-shadow: none; }
+
+.auth-link,
+.auth-check label a {
+  color: var(--accent-light);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.auth-link:hover,
+.auth-check label a:hover { color: #fff; }
+
+.auth-submit { height: 50px; font-size: 1rem; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 1.25rem;
+  color: var(--text-muted);
+  font-size: .92rem;
+}
+
+/* ----- Módok: regisztráció / belépés ----- */
+.auth-page.mode-login .register-only { display: none !important; }
+.auth-page:not(.mode-login) .login-only { display: none !important; }
+
+/* ----- Jobb oldali kép ----- */
+.auth-image {
+  background:
+    linear-gradient(90deg, var(--bg) 0%, rgba(18, 18, 18, 0) 25%),
+    url('../Assets/login.png') 72% center / cover no-repeat;
+}
+
+/* ----- Reszponzív ----- */
+@media (max-width: 991.98px) {
+  .auth-wrapper { grid-template-columns: 1fr; }
+  .auth-image { display: none; }
+  .auth-panel {
+    border-right: 0;
+    background:
+      linear-gradient(180deg, rgba(18, 18, 18, .82), var(--bg) 60%),
+      url('../Assets/login.png') 72% top / cover no-repeat;
+  }
+}
+
+@media (max-width: 420px) {
+  .account-types { grid-template-columns: 1fr; }
+}
+
+/* Bemutató fiókok */
+.demo-hint {
+  display: flex;
+  gap: .6rem;
+  font-size: .82rem;
+  color: var(--text-muted);
+  padding: .7rem .9rem;
+  border-radius: 6px;
+  background: rgba(151, 117, 232, .08);
+  border: 1px dashed rgba(151, 117, 232, .35);
+  margin-bottom: 1rem;
+}
+.demo-hint i { color: var(--accent-light); }
+.demo-fill {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent-light);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.demo-fill:hover { color: #fff; }

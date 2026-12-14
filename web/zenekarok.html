@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenekarok keresése – Bandify</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body class="search-page">
+
+  <!-- ===== NAVIGÁCIÓ ===== -->
+  <nav class="navbar navbar-expand-lg sticky-top scrolled" id="mainNav">
+    <div class="container-fluid px-3 px-lg-4">
+      <a class="navbar-brand d-flex align-items-center me-lg-4" href="index.html">
+        <img src="Assets/b_logo.png" alt="Bandify" class="brand-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Menü megnyitása">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav gap-lg-3">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="zenekarok.html">Zenekarok</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#hogyan">Események</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#rolunk">Rólunk</a></li>
+        </ul>
+
+        <div class="nav-search ms-lg-auto my-3 my-lg-0">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input type="search" id="q" class="form-control" placeholder="Keresés zenekar név alapján..." aria-label="Keresés zenekar név alapján">
+        </div>
+
+        <div class="d-flex align-items-center gap-2 ms-lg-3">
+          <a href="zenekarok.html?fav=1" class="btn btn-icon" aria-label="Kedvenceim" title="Kedvenceim"><i class="bi bi-heart"></i></a>
+          <button type="button" class="btn btn-icon" aria-label="Értesítések" title="Értesítések"><i class="bi bi-bell"></i></button>
+          <a href="auth.html?mode=login" class="avatar-btn" aria-label="Fiókom" title="Bejelentkezés"><i class="bi bi-person-fill"></i></a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="search-layout">
+
+    <!-- ===== SZŰRŐK (mobilon kicsúszó panel) ===== -->
+    <aside class="offcanvas-lg offcanvas-start filters" tabindex="-1" id="filters" aria-labelledby="filtersTitle">
+      <div class="offcanvas-header filters-header">
+        <h2 class="filters-title" id="filtersTitle">Szűrők</h2>
+        <div class="d-flex align-items-center gap-1">
+          <button type="button" class="btn btn-reset" id="resetBtn" title="Szűrők törlése">
+            <i class="bi bi-arrow-counterclockwise"></i><span class="ms-1">Törlés</span>
+          </button>
+          <button type="button" class="btn-close d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#filters" aria-label="Bezárás"></button>
+        </div>
+      </div>
+
+      <div class="offcanvas-body filters-body">
+
+        <!-- Zenestílus -->
+        <section class="filter-group">
+          <h3 class="filter-label">Zenestílus</h3>
+          <div class="d-flex flex-wrap gap-2" id="selectedStyles"></div>
+          <button type="button" class="btn-more" id="moreStylesBtn" aria-expanded="false" aria-controls="moreStyles">
+            <i class="bi bi-plus"></i> <span>További stílusok</span>
+          </button>
+          <div class="d-flex flex-wrap gap-2 mt-2 d-none" id="moreStyles"></div>
+        </section>
+
+        <!-- Város és távolság -->
+        <section class="filter-group">
+          <h3 class="filter-label"><label for="city">Város / Régió</label></h3>
+          <select id="city" class="form-select">
+            <option value="">Bármelyik város</option>
+          </select>
+          <button type="button" class="btn-location" id="locBtn">
+            <i class="bi bi-crosshair"></i> <span>Saját helyzetem használata</span>
+          </button>
+          <small class="filter-hint d-none" id="locMsg" role="status"></small>
+        </section>
+
+        <section class="filter-group">
+          <h3 class="filter-label d-flex justify-content-between">
+            <label for="km">Távolság</label>
+            <span class="range-value" id="kmValue">Bármekkora</span>
+          </h3>
+          <input type="range" class="form-range" id="km" min="0" max="300" step="10" value="0" disabled>
+          <div class="d-flex justify-content-between range-scale"><span>0 km</span><span>150 km</span><span>300 km</span></div>
+          <small class="filter-hint" id="kmHint">Válassz várost vagy használd a helyzeted.</small>
+
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="travel" disabled>
+            <label class="form-check-label" for="travel">Csak akik vállalják ezt a távolságot</label>
+          </div>
+        </section>
+
+        <!-- Ár -->
+        <section class="filter-group">
+          <h3 class="filter-label">Ár</h3>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="price" value="free" id="priceFree">
+            <label class="form-check-label" for="priceFree">Ingyenes</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="price" value="low" id="priceLow">
+            <label class="form-check-label" for="priceLow">0 – 50 000 Ft</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="price" value="high" id="priceHigh">
+            <label class="form-check-label" for="priceHigh">50 000+ Ft</label>
+          </div>
+        </section>
+
+        <!-- Értékelés -->
+        <section class="filter-group">
+          <h3 class="filter-label">Értékelés</h3>
+          <div class="segmented" role="radiogroup" aria-label="Minimum értékelés">
+            <input type="radio" class="btn-check" name="rating" id="rating0" value="0" checked>
+            <label for="rating0">Mindegy</label>
+            <input type="radio" class="btn-check" name="rating" id="rating4" value="4">
+            <label for="rating4"><i class="bi bi-star-fill"></i> 4.0+</label>
+            <input type="radio" class="btn-check" name="rating" id="rating45" value="4.5">
+            <label for="rating45"><i class="bi bi-star-fill"></i> 4.5+</label>
+          </div>
+        </section>
+
+        <!-- Saját felszerelés -->
+        <section class="filter-group">
+          <h3 class="filter-label"><label for="equipment">Saját felszerelés</label></h3>
+          <select id="equipment" class="form-select">
+            <option value="">Mindegy</option>
+            <option value="yes">Van saját hangosítás</option>
+            <option value="no">Nincs saját hangosítás</option>
+          </select>
+        </section>
+
+        <!-- Kedvencek -->
+        <section class="filter-group border-0">
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="favOnly">
+            <label class="form-check-label" for="favOnly">Csak a kedvenceim</label>
+          </div>
+        </section>
+      </div>
+
+      <div class="filters-footer d-lg-none">
+        <button type="button" class="btn btn-primary-glow w-100" data-bs-dismiss="offcanvas" data-bs-target="#filters" id="showResultsBtn">
+          Találatok mutatása
+        </button>
+      </div>
+    </aside>
+
+    <!-- ===== TALÁLATOK ===== -->
+    <main class="results">
+      <div class="results-header">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-filter d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#filters" aria-controls="filters">
+            <i class="bi bi-sliders"></i> Szűrők <span class="filter-count d-none" id="filterCount"></span>
+          </button>
+          <h1 class="results-count" id="resultCount" aria-live="polite">0 találat</h1>
+        </div>
+
+        <div class="sort-wrap">
+          <label for="sort" class="visually-hidden">Rendezés</label>
+          <select id="sort" class="form-select">
+            <option value="newest">Rendezés: Legújabb</option>
+            <option value="rating">Rendezés: Legjobb értékelés</option>
+            <option value="popular">Rendezés: Legnépszerűbb</option>
+            <option value="priceAsc">Rendezés: Ár szerint növekvő</option>
+            <option value="priceDesc">Rendezés: Ár szerint csökkenő</option>
+            <option value="distance" disabled>Rendezés: Legközelebbi</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Aktív szűrők -->
+      <div class="active-filters" id="activeFilters"></div>
+
+      <div class="row g-3 g-xl-4" id="results"></div>
+
+      <div class="empty-state d-none" id="emptyState">
+        <i class="bi bi-search"></i>
+        <h2>Nincs találat</h2>
+        <p>Próbálj meg kevesebb szűrőt beállítani, vagy növeld a távolságot.</p>
+        <button type="button" class="btn btn-outline-light" id="emptyResetBtn">Szűrők törlése</button>
+      </div>
+
+      <nav aria-label="Oldalak" class="mt-4">
+        <ul class="pagination justify-content-center" id="pagination"></ul>
+      </nav>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

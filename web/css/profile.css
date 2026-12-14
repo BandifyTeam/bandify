@@ -1,0 +1,433 @@
+/* ===== Zenekar profil oldal ===== */
+
+/* ----- Borító ----- */
+.cover {
+  height: 280px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  position: relative;
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, var(--bg) 0%, rgba(18, 18, 18, .2) 60%, rgba(18, 18, 18, .35) 100%);
+}
+
+.profile-container { position: relative; z-index: 1; margin-top: -110px; padding-bottom: 4rem; }
+
+.profile-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1.75rem 1.75rem 0;
+}
+
+/* ----- Fejléc ----- */
+.profile-head {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.avatar-lg {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  margin-top: -80px;
+  background-size: cover;
+  border: 4px solid var(--surface);
+}
+
+.profile-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.profile-name {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: .75rem;
+}
+.verified { color: var(--accent-light); font-size: .7em; vertical-align: middle; margin-left: .25rem; }
+
+.profile-loc { color: var(--text-muted); margin: .25rem 0 0; }
+
+.profile-actions { display: flex; align-items: flex-start; gap: .5rem; }
+.profile-actions .btn-primary-glow { height: 42px; }
+.fav-toggle.active { color: #f472b6; border-color: rgba(244, 114, 182, .5); }
+
+.profile-short {
+  color: #d9d3ea;
+  margin: 1rem 0 0;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+/* ----- Info dobozok ----- */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 1.75rem;
+}
+.info-box {
+  display: flex;
+  gap: .85rem;
+  align-items: center;
+  padding: .9rem 1rem;
+  border-radius: 6px;
+  background: rgba(18, 18, 18, .5);
+  border: 1px solid var(--border);
+}
+.info-box > i {
+  font-size: 1.25rem;
+  color: var(--accent-light);
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(151, 117, 232, .14);
+  flex-shrink: 0;
+}
+.info-box span { display: block; font-size: .78rem; color: var(--text-muted); }
+.info-box strong { font-size: .95rem; font-weight: 600; }
+
+/* ----- Közösségi linkek ----- */
+.social-row { margin-top: 1.25rem; }
+.social-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  font-size: 1rem;
+}
+.social-btn.facebook { color: #60a5fa; }
+.social-btn.youtube { color: #f87171; }
+.social-btn.instagram { color: #f472b6; }
+.social-btn.spotify { color: #4ade80; }
+
+.rating-link { color: var(--text-muted); font-size: .92rem; }
+.rating-link i { color: var(--star); }
+.rating-link strong { color: var(--text); }
+.rating-link:hover { color: var(--accent-light); }
+
+/* ----- Fülek ----- */
+.profile-tabs {
+  margin-top: 1.25rem;
+  gap: .25rem;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+.profile-tabs .nav-link {
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: none;
+  white-space: nowrap;
+}
+.profile-tabs .nav-link:hover { color: var(--text); }
+.profile-tabs .nav-link.active {
+  color: #fff;
+  border-bottom-color: var(--accent);
+  background: transparent;
+}
+.tab-count {
+  font-size: .72rem;
+  padding: .1rem .45rem;
+  border-radius: 999px;
+  background: var(--surface-2);
+  margin-left: .25rem;
+}
+
+.profile-tab-content { padding-top: 1.75rem; }
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+.panel-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem; }
+.about-text { color: #d9d3ea; line-height: 1.7; margin: 0; }
+
+/* Tagok */
+.member-list { list-style: none; padding: 0; margin: 0; }
+.member-list li {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.member-list li:last-child { border-bottom: 0; }
+.member-initials {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: .85rem;
+  background: var(--surface-2);
+  flex-shrink: 0;
+}
+.member-list small { display: block; color: var(--text-muted); }
+
+/* ----- Videók ----- */
+.video-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.video-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.video-thumb .thumb-img {
+  position: absolute;
+  inset: 0;
+  background-size: 260%;
+}
+.play-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: rgba(151, 117, 232, .85);
+}
+.video-duration {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .1rem .4rem;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, .75);
+}
+.video-title { font-weight: 600; margin: .7rem 0 .2rem; }
+.video-meta { font-size: .82rem; color: var(--text-muted); }
+
+/* ----- Képek ----- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.photo-item {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  padding: 0;
+  background: none;
+}
+.photo-item .thumb-img {
+  position: absolute;
+  inset: 0;
+  background-size: 280%;
+}
+.photo-item:first-child { grid-column: span 2; grid-row: span 2; }
+.photo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: .6rem .75rem;
+  font-size: .8rem;
+  text-align: left;
+  color: #fff;
+  background: linear-gradient(0deg, rgba(0, 0, 0, .75), transparent);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+.photo-item:hover .photo-caption,
+.photo-item:focus-visible .photo-caption { opacity: 1; }
+
+/* ----- Értékelések ----- */
+.rating-big { font-size: 3.5rem; font-weight: 800; line-height: 1; }
+.rating-stars { color: var(--star); font-size: 1.15rem; margin: .5rem 0; }
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 28px;
+  align-items: center;
+  gap: .5rem;
+  font-size: .82rem;
+  color: var(--text-muted);
+  margin-bottom: .35rem;
+}
+.rating-bar { height: 7px; border-radius: 4px; background: var(--surface-2); overflow: hidden; }
+.rating-bar span { display: block; height: 100%; background: var(--star); border-radius: 4px; }
+
+.review-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+}
+.review-head { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: .5rem; }
+.review-author { font-weight: 700; }
+.review-stars { color: var(--star); font-size: .85rem; }
+.review-date { font-size: .8rem; color: var(--text-muted); white-space: nowrap; }
+.review-text { color: #d9d3ea; margin: 0; line-height: 1.6; }
+
+/* ----- Meghívás panel ----- */
+.invite-panel {
+  --bs-offcanvas-width: 420px;
+  --bs-offcanvas-bg: var(--bg-alt);
+  border-left: 1px solid var(--border) !important;
+}
+.invite-panel .offcanvas-header { border-bottom: 1px solid var(--border); }
+.invite-panel .offcanvas-title { font-size: 1.2rem; font-weight: 700; }
+.invite-panel .form-label { font-size: .85rem; font-weight: 600; color: #ddd6f3; }
+.invite-panel .form-control,
+.invite-panel .form-select { height: 44px; border-radius: 6px; }
+.invite-panel textarea.form-control { height: auto; }
+.invite-panel .form-control.is-invalid { border-color: #f87171; }
+.invite-panel .invalid-feedback { color: #fca5a5; }
+.invite-panel input[type="date"]::-webkit-calendar-picker-indicator,
+.invite-panel input[type="time"]::-webkit-calendar-picker-indicator { filter: invert(1); opacity: .6; }
+
+.invite-to {
+  font-size: .9rem;
+  color: var(--text-muted);
+  padding: .65rem .9rem;
+  border-radius: 6px;
+  background: rgba(151, 117, 232, .1);
+  border: 1px solid rgba(151, 117, 232, .25);
+}
+.invite-to strong { color: #fff; }
+
+.icon-input { position: relative; }
+.icon-input > i {
+  position: absolute;
+  left: 20px;
+  top: 22px;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 1;
+}
+.icon-input .form-control { padding-left: 38px; }
+
+.fee-hint {
+  font-size: .82rem;
+  margin: -.25rem 0 1rem;
+  color: var(--text-muted);
+}
+.fee-hint:empty { display: none; }
+.fee-hint.warn { color: #fcd34d; }
+
+.invite-success { text-align: center; padding: 2rem .5rem; }
+.invite-success > i { font-size: 3.5rem; color: #4ade80; }
+.invite-success h3 { font-size: 1.3rem; font-weight: 700; margin: .75rem 0 .5rem; }
+.invite-success p { color: var(--text-muted); }
+.invite-summary {
+  text-align: left;
+  font-size: .88rem;
+  padding: 1rem;
+  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.invite-summary div { display: flex; justify-content: space-between; gap: 1rem; padding: .25rem 0; }
+.invite-summary span { color: var(--text-muted); }
+
+/* ----- Média néző ----- */
+.media-modal { background: var(--bg-alt); border: 1px solid var(--border); }
+.media-view {
+  aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.media-view .video-note {
+  text-align: center;
+  padding: 1.25rem 1.5rem;
+  border-radius: 6px;
+  background: rgba(18, 18, 18, .78);
+  max-width: 420px;
+}
+.media-view .video-note i { font-size: 2.5rem; color: var(--accent-light); }
+
+/* Toast */
+.toast { background: var(--surface-2); color: var(--text); }
+
+/* ----- Reszponzív ----- */
+@media (max-width: 991.98px) {
+  .info-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767.98px) {
+  .cover { height: 200px; }
+  .profile-container { margin-top: -70px; }
+  .profile-card { padding: 1.25rem 1.25rem 0; }
+  .profile-head { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+  .avatar-lg { width: 130px; height: 130px; margin: -75px auto 0; }
+  .profile-title-row { flex-direction: column; align-items: center; }
+  .profile-title-row #bandTags { justify-content: center; }
+  .profile-short { margin-left: auto; margin-right: auto; }
+  .photo-item:first-child { grid-column: auto; grid-row: auto; }
+}
+
+@media (max-width: 479.98px) {
+  .info-grid { grid-template-columns: 1fr; }
+  .invite-panel { --bs-offcanvas-width: 100vw; }
+}
+
+/* Meghíváshoz bejelentkezés szükséges */
+.invite-gate { text-align: center; padding: 2rem .5rem; }
+.invite-gate > i { font-size: 3rem; color: var(--accent-light); }
+.invite-gate h3 { font-size: 1.2rem; font-weight: 700; margin: .75rem 0 .5rem; }
+.invite-gate p { color: var(--text-muted); }
+
+/* Valódi videó / kép a nézőben */
+.media-view video,
+.media-view img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+.thumb-img.no-thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  font-size: 2rem;
+}

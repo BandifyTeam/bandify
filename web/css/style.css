@@ -1,0 +1,306 @@
+/* Bandify – alap stílusok */
+
+:root {
+  --bg: #121212;
+  --bg-alt: #181818;
+  --surface: #1e1e1e;
+  --surface-2: #262626;
+  --border: #2e2e2e;
+  --text: #ececec;
+  --text-muted: #9a9a9a;
+  --accent: #9775e8;
+  --accent-light: #b39cf0;
+  --accent-glow: transparent;
+  --star: #f2b632;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.text-accent { color: var(--accent); }
+.text-secondary { color: var(--text-muted) !important; }
+
+/* Gombok */
+.btn-primary-glow {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.btn-primary-glow:hover,
+.btn-primary-glow:focus-visible {
+  color: #fff;
+  background: #8463d6;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+}
+.btn-icon:hover { border-color: #555; }
+
+.btn-outline-light { border-radius: var(--radius); font-weight: 600; }
+
+/* Navigáció */
+#mainNav {
+  padding: .75rem 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+#mainNav .nav-link { color: var(--text-muted); font-weight: 500; }
+#mainNav .nav-link:hover,
+#mainNav .nav-link.active { color: var(--text); }
+
+@media (max-width: 991.98px) {
+  #mainNav .navbar-collapse { padding: 1rem 0; }
+}
+
+/* Logó */
+.brand-img { height: 30px; width: auto; }
+.footer .brand-img { height: 28px; }
+
+/* Hero */
+.hero {
+  position: relative;
+  padding: 140px 0 60px;
+  background:
+    linear-gradient(rgba(18, 18, 18, .78), rgba(18, 18, 18, .9)),
+    url('../Assets/landingpage.png') center / cover no-repeat;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: #c8c8c8;
+  margin-bottom: 2rem;
+}
+
+/* Keresősáv */
+.search-bar {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: 8px;
+  max-width: 900px;
+}
+.search-bar .form-control,
+.search-bar .form-select {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  height: 44px;
+  border-radius: var(--radius);
+}
+.search-bar .form-control::placeholder { color: var(--text-muted); }
+.search-bar .form-control:focus,
+.search-bar .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.search-text { position: relative; }
+.search-text i {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+.search-text .form-control { padding-left: 38px; }
+
+@media (max-width: 767.98px) {
+  .hero { padding-top: 110px; }
+  .search-bar { grid-template-columns: 1fr; }
+  .search-bar .btn { height: 44px; }
+}
+
+/* Szekciók */
+.section { padding: 60px 0; }
+.section-alt { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.section-title { font-size: 1.5rem; font-weight: 700; }
+
+.link-accent { color: var(--accent-light); white-space: nowrap; }
+.link-accent:hover { text-decoration: underline; }
+
+/* Zenekar kártya */
+.band-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  height: 100%;
+}
+.band-card:hover { border-color: #444; }
+
+.band-img {
+  position: relative;
+  height: 170px;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  border: 0;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.fav-btn:hover { background: rgba(0, 0, 0, .75); }
+.fav-btn.active { color: #f06a8a; }
+
+.band-body { padding: .9rem 1rem 1rem; }
+.band-name { font-size: 1.05rem; font-weight: 700; margin-bottom: .5rem; }
+.band-name a:focus-visible { outline: none; }
+.band-card:focus-within { border-color: var(--accent); }
+
+.tag {
+  display: inline-block;
+  font-size: .75rem;
+  padding: .15rem .5rem;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: #cfcfcf;
+}
+
+.band-meta { font-size: .88rem; color: var(--text-muted); }
+.band-meta .bi-star-fill { color: var(--star); }
+.band-meta strong { color: var(--text); font-weight: 600; }
+
+.price-badge {
+  font-size: .75rem;
+  font-weight: 600;
+  padding: .15rem .5rem;
+  border-radius: 4px;
+}
+.price-free { background: #1f3a2e; color: #7fd3a8; }
+.price-paid { background: #2d2640; color: var(--accent-light); }
+
+/* Hogyan működik – egyszerű lista */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: step;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-left: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: .9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.steps h3 { font-size: 1.05rem; font-weight: 700; margin: .1rem 0 .3rem; }
+.steps p { color: var(--text-muted); margin: 0; }
+
+/* Stílus gombok */
+.genre-chip {
+  padding: .4rem .9rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+.genre-chip:hover,
+.genre-chip.active {
+  border-color: var(--accent);
+  color: #fff;
+}
+.genre-chip i { display: none; }
+
+/* Zenekaroknak / Szervezőknek */
+.cta-card {
+  border-radius: var(--radius);
+  padding: 2rem;
+  height: 100%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.cta-card h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: .6rem; }
+.cta-card p { color: #c8c8c8; }
+
+.badge-soft {
+  display: inline-block;
+  font-size: .8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-muted);
+}
+.badge-soft i { display: none; }
+
+.cta-list { padding-left: 1.2rem; margin: 1rem 0 1.5rem; color: #c8c8c8; }
+.cta-list li { margin-bottom: .3rem; }
+.cta-list i { display: none; }
+
+/* GYIK */
+.accordion {
+  --bs-accordion-bg: var(--surface);
+  --bs-accordion-border-color: var(--border);
+  --bs-accordion-active-bg: var(--surface-2);
+  --bs-accordion-active-color: #fff;
+  --bs-accordion-btn-focus-box-shadow: none;
+  --bs-accordion-border-radius: var(--radius);
+  --bs-accordion-inner-border-radius: var(--radius);
+}
+.accordion-button { font-weight: 600; }
+.accordion-body { color: var(--text-muted); }
+
+/* Lábléc */
+.footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 40px 0 24px;
+}
+.footer h4 { font-size: .9rem; font-weight: 700; margin-bottom: .75rem; }
+.footer ul { list-style: none; padding: 0; margin: 0; }
+.footer li { margin-bottom: .4rem; }
+.footer li a { color: var(--text-muted); }
+.footer li a:hover { color: var(--text); }
+.footer hr { border-color: var(--border); opacity: 1; margin: 1.5rem 0 1rem; }

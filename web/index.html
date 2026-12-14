@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="hu" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bandify – Találd meg a tökéletes zenekart</title>
+  <meta name="description" content="Kezdő zenekarok, valós lehetőségek. Ingyenes vagy fizetős fellépések egy helyen.">
+
+  <!-- Bootstrap + ikonok -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Saját stílus -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== NAVIGÁCIÓ ===== -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <img src="Assets/b_logo.png" alt="Bandify" class="brand-img">
+      </a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Menü megnyitása">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav mx-auto gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="zenekarok.html">Zenekarok</a></li>
+          <li class="nav-item"><a class="nav-link" href="#hogyan">Események</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rolunk">Rólunk</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gyik">GYIK</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0">
+          <a href="zenekarok.html" class="btn btn-icon" aria-label="Keresés"><i class="bi bi-search"></i></a>
+          <a href="auth.html?mode=login" class="btn btn-icon" aria-label="Fiókom"><i class="bi bi-person"></i></a>
+          <a href="auth.html" class="btn btn-primary-glow btn-sm px-3" data-login-link>Regisztráció / Belépés</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero" id="kereses">
+    <div class="container position-relative">
+      <div class="row">
+        <div class="col-lg-7">
+          <h1 class="hero-title">Zenekart keresel egy fellépésre?</h1>
+          <p class="hero-sub">
+            Kezdő zenekarok, valós lehetőségek.<br>
+            Ingyenes vagy fizetős fellépések egy helyen.
+          </p>
+        </div>
+      </div>
+
+      <!-- Keresősáv -->
+      <form class="search-bar" id="searchForm" role="search">
+        <div class="search-field search-text">
+          <i class="bi bi-search"></i>
+          <input type="text" id="searchName" class="form-control" placeholder="Keresés zenekar név alapján..." aria-label="Zenekar neve">
+        </div>
+        <select id="searchStyle" class="form-select" aria-label="Zenestílus">
+          <option value="">Minden stílus</option>
+        </select>
+        <select id="searchCity" class="form-select" aria-label="Város">
+          <option value="">Minden város</option>
+        </select>
+        <button type="submit" class="btn btn-primary-glow px-4">
+          <i class="bi bi-search me-2"></i>Keresés
+        </button>
+      </form>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== KIEMELT ZENEKAROK ===== -->
+    <section class="section" id="kiemelt">
+      <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+          <h2 class="section-title mb-0" id="bandsTitle">Kiemelt zenekarok</h2>
+          <a href="zenekarok.html" class="link-accent">Összes zenekar <i class="bi bi-arrow-right"></i></a>
+        </div>
+
+        <div class="row g-4" id="bandGrid">
+          <!-- A kártyákat a js/main.js tölti be -->
+        </div>
+        <p class="text-secondary text-center py-5 d-none" id="noResults">
+          Nincs a keresésnek megfelelő zenekar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== HOGYAN MŰKÖDIK ===== -->
+    <section class="section section-alt" id="hogyan">
+      <div class="container">
+        <h2 class="section-title mb-4">Hogyan működik?</h2>
+        <ol class="steps" style="max-width: 640px;">
+          <li>
+            <h3>Regisztrálj</h3>
+            <p>Zenekarként vagy szervezőként, utána töltsd ki a profilodat.</p>
+          </li>
+          <li>
+            <h3>Töltsd fel az anyagaidat</h3>
+            <p>A zenekarok képeket és videókat tesznek fel, a szervezők stílus és város szerint keresnek.</p>
+          </li>
+          <li>
+            <h3>Meghívás</h3>
+            <p>A szervező meghívást küld dátummal és díjjal, a zenekar pedig elfogadja vagy elutasítja.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== STÍLUSOK ===== -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title mb-4">Böngéssz stílus szerint</h2>
+        <div class="d-flex flex-wrap gap-2" id="genreChips">
+          <!-- js/main.js tölti be -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KÉT FIÓKTÍPUS (CTA) ===== -->
+    <section class="section section-alt" id="rolunk">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <div class="cta-card cta-band">
+              <span class="badge-soft mb-2">Zenekaroknak</span>
+              <h3>Zenekarod van?</h3>
+              <p>Készítsetek profilt, töltsetek fel videókat a próbákról és koncertekről, és fogadjátok a meghívásokat egy helyen.</p>
+              <ul class="cta-list">
+                <li>Saját profil háttérképpel és bemutatkozással</li>
+                <li>Kép- és videófeltöltés</li>
+                <li>Ingyenes vagy fizetős fellépések</li>
+              </ul>
+              <a href="auth.html" class="btn btn-primary-glow">Regisztrálok zenekarként</a>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="cta-card cta-host">
+              <span class="badge-soft mb-2">Szervezőknek</span>
+              <h3>Eseményt szervezel?</h3>
+              <p>Kocsma, iskolai bál, születésnap vagy fesztivál: keress zenekart stílus, város és ár alapján.</p>
+              <ul class="cta-list">
+                <li>Szűrés stílus, város és ár szerint</li>
+                <li>Videók meghallgatása meghívás előtt</li>
+                <li>Valódi értékelések</li>
+              </ul>
+              <a href="auth.html?type=kereso" class="btn btn-outline-light">Regisztrálok szervezőként</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== GYIK ===== -->
+    <section class="section section-alt" id="gyik">
+      <div class="container" style="max-width: 820px;">
+        <h2 class="section-title text-center mb-4">Gyakori kérdések</h2>
+        <div class="accordion" id="faq">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                Mennyibe kerül az oldal használata?
+              </button>
+            </h3>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faq">
+              <div class="accordion-body">A regisztráció és a használat ingyenes zenekaroknak és szervezőknek is.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                Hogyan kapja meg a zenekar a fellépési díjat?
+              </button>
+            </h3>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">A díjban a meghíváskor állapodtok meg, a kifizetést pedig egymás között rendezitek. Az oldal nem kezel pénzt.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Milyen videókat tölthetünk fel?
+              </button>
+            </h3>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">MP4 vagy WebM formátumú videókat, videónként legfeljebb 100 MB méretben – például koncertfelvételt vagy próbatermi videót.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4">
+                Ki értékelheti a zenekarokat?
+              </button>
+            </h3>
+            <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+              <div class="accordion-body">Csak az a szervező, akinél a zenekar ténylegesen fellépett. Így minden értékelés valódi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== LÁBLÉC ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <a class="navbar-brand d-flex align-items-center mb-3" href="index.html">
+        <img src="Assets/b_logo.png" alt="Bandify" class="brand-img">
+          </a>
+          <p class="text-secondary small">Kezdő zenekarok és szervezők találkozóhelye.</p>
+          <div class="d-flex gap-2">
+            <a href="#" class="btn btn-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="btn btn-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="btn btn-icon" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2 offset-lg-2">
+          <h4>Oldal</h4>
+          <ul>
+            <li><a href="zenekarok.html">Zenekarok</a></li>
+            <li><a href="#hogyan">Események</a></li>
+            <li><a href="#rolunk">Rólunk</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Fiók</h4>
+          <ul>
+            <li><a href="auth.html">Regisztráció</a></li>
+            <li><a href="auth.html?mode=login">Bejelentkezés</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>Segítség</h4>
+          <ul>
+            <li><a href="#gyik">GYIK</a></li>
+            <li><a href="#">Kapcsolat</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="small text-secondary mb-0">&copy; <span id="year"></span> Bandify. Iskolai projekt.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
